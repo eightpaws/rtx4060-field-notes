@@ -1,0 +1,224 @@
+[
+ {
+  "id": "4060-01",
+  "title": "A 100-question harness with one judge, and what it costs",
+  "result_type": "mixed",
+  "verdict": "A shared harness exists and is cheap enough to repeat, but a single judged number is not a measurement until the judge noise is bounded - which is what card 4060-58 does."
+ },
+ {
+  "id": "4060-02",
+  "title": "Seven models on one retrieval: who answers shop questions best",
+  "result_type": "positive",
+  "verdict": "On this corpus a dense 14B is the accuracy leader and an 8B is the cheap option at half the latency; the 30B MoE is fast but does not buy accuracy."
+ },
+ {
+  "id": "4060-03",
+  "title": "Context k=8 instead of k=5: more fragments, worse answers",
+  "result_type": "negative",
+  "verdict": "Extra fragments do not reliably help and the second run does not reproduce the first loss, so k=8 is not adopted: the rig cannot tell 1 to 4 points apart."
+ },
+ {
+  "id": "4060-04",
+  "title": "A strict prompt with a mandatory citation: good for weak models, bad for the strong one",
+  "result_type": "mixed",
+  "verdict": "Citations are a product requirement that the weak models pay nothing for and the strong model pays 7.5 points for, so the strict mode belongs behind a per-model switch."
+ },
+ {
+  "id": "4060-05",
+  "title": "Numeric control: the check never fired because there was nothing to catch",
+  "result_type": "negative",
+  "verdict": "Numeric control is unnecessary on this corpus: the model copies numbers from the fragments, so the error class it targets does not exist here and the real error class is product confusion."
+ },
+ {
+  "id": "4060-06",
+  "title": "Dense vectors with bge-m3 are 11 points worse than BM25 on product cards",
+  "result_type": "negative",
+  "verdict": "On a catalogue of short cards, dense vectors underperform BM25 by a margin that no tuning of k can close."
+ },
+ {
+  "id": "4060-07",
+  "title": "Hybrid BM25 plus dense with RRF: below the simple baseline",
+  "result_type": "negative",
+  "verdict": "A hybrid is only as good as its weaker half here: with a dense model that misranks short cards, merging cannot beat BM25."
+ },
+ {
+  "id": "4060-08",
+  "title": "Where the ceiling is: retrieval or generation",
+  "result_type": "positive",
+  "verdict": "The bottleneck is generation, not ranking: a perfect ranker buys at most six points, which is why every ranker tried afterwards (4060-24, 4060-27, 4060-29) failed to matter."
+ },
+ {
+  "id": "4060-10",
+  "title": "Re-chunking to 300-500 tokens: there is nothing to cut",
+  "result_type": "negative",
+  "verdict": "Chunking is closed as a lever on this corpus: the documents are already shorter than the proposed chunk size, so the mixed-product errors come from retrieval and reading, not from fragment size."
+ },
+ {
+  "id": "4060-13",
+  "title": "Self-check by the model: plus 13 points on the best run, plus 3 on repeats",
+  "result_type": "mixed",
+  "verdict": "Self-check buys a few points at best and doubles the variance: on this rig the second sampling pass helps incomplete answers and breaks correct ones in equal measure."
+ },
+ {
+  "id": "4060-17",
+  "title": "A 279-question set built from the catalogue: what generalises and what breaks",
+  "result_type": "positive",
+  "verdict": "The system generalises on facts and stops generalising on refusals, so refusals cannot be left to the model: they need an explicit signal, not a hope."
+ },
+ {
+  "id": "4060-21",
+  "title": "k=3 instead of k=5: fewer fragments, no gain",
+  "result_type": "negative",
+  "verdict": "k=5 stays: going down costs completeness and going up costs nothing, which is exactly what the k sweep in 4060-26 shows."
+ },
+ {
+  "id": "4060-22",
+  "title": "Structured context with price and stock as fields: no effect at all",
+  "result_type": "negative",
+  "verdict": "Fields belong in a deterministic layer that answers facts without the model, not in the prompt: inside the prompt they neither help nor hurt."
+ },
+ {
+  "id": "4060-23",
+  "title": "Name the product verbatim: fewer wrong answers, twice as many incomplete ones",
+  "result_type": "negative",
+  "verdict": "Naming the product verbatim is a loss: it trades completeness for accuracy at a bad rate, and the exchange does not survive a second reading of the answers."
+ },
+ {
+  "id": "4060-24",
+  "title": "Cross-encoder reranker over top-20: four points of recall lost, none gained",
+  "result_type": "negative",
+  "verdict": "Search on this corpus stays on BM25: a general-purpose reranker trained on paragraphs cannot rank short product cards, and the loss is well outside the rig's noise because recall is measured exactly."
+ },
+ {
+  "id": "4060-26",
+  "title": "The k curve: it saturates at k=3 and k=8 buys nothing",
+  "result_type": "positive",
+  "verdict": "k=5 stays and k=3 is a legitimate fast mode: the curve explains why neither neighbours nor a bigger window change the answer."
+ },
+ {
+  "id": "4060-27",
+  "title": "Letting the answer model rerank its own candidates: worse than BM25",
+  "result_type": "negative",
+  "verdict": "A generative reranker without training is a downgrade: the cheap lexical score already encodes the SKU and variety matches that the model reads as noise."
+ },
+ {
+  "id": "4060-29",
+  "title": "Field weights in BM25: the baseline is already weighted correctly",
+  "result_type": "negative",
+  "verdict": "Field weighting is closed: on cards this short, the default BM25 scoring already separates an exact variety match from a word in the description."
+ },
+ {
+  "id": "4060-30",
+  "title": "A deterministic layer for facts: 60 of 60 right answers, zero model calls",
+  "result_type": "positive",
+  "verdict": "The deterministic layer is the strongest single component measured here and it belongs in production, but as a separate channel rather than a replacement inside one answer, because it steals the model's easy questions and depresses the mixed score (4060-48)."
+ },
+ {
+  "id": "4060-31",
+  "title": "Asking a clarifying question instead of guessing",
+  "result_type": "unstated",
+  "verdict": "Asking back does not pay on this set: with 6 defective gold answers still in place, a six-point difference cannot be read as a loss either."
+ },
+ {
+  "id": "4060-32",
+  "title": "A refusal threshold on the retrieval score: refusals cost more than they catch",
+  "result_type": "negative",
+  "verdict": "A refusal threshold on the retrieval score is the wrong instrument: refusals have to be built on an explicit signal, not on a confidence proxy."
+ },
+ {
+  "id": "4060-33",
+  "title": "A cheap self-check by answer length: no saving and no gain",
+  "result_type": "negative",
+  "verdict": "Length is the wrong risk signal: the gain of a second pass lands on incomplete answers, which are as short as the correct ones."
+ },
+ {
+  "id": "4060-37",
+  "title": "A second judge from another model family: three points of disagreement",
+  "result_type": "mixed",
+  "verdict": "Judge noise is 3 to 6 points, so any difference below that is not measured on this rig, and a single judge cannot certify a change of, say, 2 points."
+ },
+ {
+  "id": "4060-39",
+  "title": "Where the last 30 points go: 24 errors classified",
+  "result_type": "positive",
+  "verdict": "The remaining work is page reading and refusal behaviour, not product retrieval: 10 refusals with the answer present is the largest single error class."
+ },
+ {
+  "id": "4060-41",
+  "title": "The 14B buys nothing inside the self-check scheme",
+  "result_type": "negative",
+  "verdict": "For the demo the 8B is the right choice under any scheme; the 14B would only earn its latency on page questions, and there the score does not move."
+ },
+ {
+  "id": "4060-42",
+  "title": "A document-type filter: the promised gain was an oracle artifact",
+  "result_type": "negative",
+  "verdict": "Document-type routing is closed as measured: any oracle split flatters the method, and a real router returns to the baseline."
+ },
+ {
+  "id": "4060-43",
+  "title": "A stock rule in the checking pass: fixes the defect, does not raise the score",
+  "result_type": "negative",
+  "verdict": "The rule treats a real defect and stays in the code as a guard, but it is not a quality lever and was not counted as one."
+ },
+ {
+  "id": "4060-44",
+  "title": "Auditing the gold answers: 6 of 40 page questions were wrong, and that was 4.5 points",
+  "result_type": "positive",
+  "verdict": "Fifteen percent of the page questions were measuring noise, and cleaning them is the cheapest two points in the whole queue - but it is a correction, not an improvement."
+ },
+ {
+  "id": "4060-45",
+  "title": "Few-shot examples for page questions: four points down",
+  "result_type": "negative",
+  "verdict": "Few-shot prompting is closed for this model and corpus: the fragment carries the answer, and examples pull attention away from it."
+ },
+ {
+  "id": "4060-47",
+  "title": "Five runs per configuration: the demo configuration is chosen by spread, not by the best run",
+  "result_type": "positive",
+  "verdict": "The demo runs one pass with the deterministic layer in front and no self-check: it is the most accurate and by far the most predictable, and the checker doubles variance without moving the mean."
+ },
+ {
+  "id": "4060-48",
+  "title": "Deterministic layer plus a corrected self-check: plus three points, still no match for one pass",
+  "result_type": "mixed",
+  "verdict": "The layer is worth having as a separate channel, but wiring it into the model's answer path does not beat one pass, and the second judge puts the whole scheme five points lower."
+ },
+ {
+  "id": "4060-49",
+  "title": "Three customers at once: latency triples, throughput does not move",
+  "result_type": "positive",
+  "verdict": "One instance is enough for a demo of three concurrent buyers, and a queue in the application is the right fix rather than a second replica."
+ },
+ {
+  "id": "4060-50",
+  "title": "Three other models bought for the job: none beats qwen3 8B",
+  "result_type": "negative",
+  "verdict": "Model choice is settled for this corpus: qwen3 8B stays, and Russian tuning pays only on the facts that a template already answers."
+ },
+ {
+  "id": "4060-52",
+  "title": "What a defective gold set was worth: 4.5 points",
+  "result_type": "mixed",
+  "verdict": "Four and a half points of every comparison made before the audit were measuring gold errors, which is why the cleaned set became mandatory for later numbers."
+ },
+ {
+  "id": "4060-54",
+  "title": "Whole-name matching in the deterministic layer: 30 of 30, zero wrong variants",
+  "result_type": "positive",
+  "verdict": "The layer now refuses when the product name is not fully present, which is the safe direction: silence from the layer costs one model call, a wrong variant costs the customer a wrong price."
+ },
+ {
+  "id": "4060-55",
+  "title": "A prompt regression worth seven points, found and removed",
+  "result_type": "positive",
+  "verdict": "Prompt edits must be measured one at a time: three reasonable-sounding sentences halved the stock accuracy, and no single-number comparison would have caught which one did it."
+ },
+ {
+  "id": "4060-58",
+  "title": "The rig is not reproducible: the same configuration scored 63 and 76",
+  "result_type": "negative",
+  "verdict": "The rig measures differences above 7 to 13 points and nothing smaller: every conclusion in this repository that rests on a single run is a hypothesis, and only the repeated-run cards carry a number."
+ }
+]
