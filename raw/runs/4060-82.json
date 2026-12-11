@@ -1,0 +1,61 @@
+{
+ "card": "4060-82",
+ "metric": "useful answers, refusals, wrong price and latency per model on 110 dirty questions",
+ "environment": "RTX 4060 Ti 16 GB, compute capability 8.9, driver 617.14, Windows 11, ollama 0.40.21 (native /api/chat and /api/embed), bge-m3 embeddings, corpus docs.jsonl (936 product cards, 215 site pages, 1151 fragments), eval set evalset_messy.jsonl (660 answers + 49 ghost questions)",
+ "commands": [
+  "python c58_pool.py qwen3.5:4b qwen3.5:9b gemma4:12b-it-qat"
+ ],
+ "runs": {
+  "models": {
+   "qwen3.5:4b": {
+    "useful": 96,
+    "refusals": 6,
+    "foreign_price": 1,
+    "p50": 1.07,
+    "p95": 1.45
+   },
+   "qwen3.5:9b": {
+    "useful": 99,
+    "refusals": 5,
+    "foreign_price": 0,
+    "p50": 1.59,
+    "p95": 2.06
+   },
+   "gemma4:12b-it-qat": {
+    "useful": 95,
+    "refusals": 13,
+    "foreign_price": 0,
+    "p50": 2.11,
+    "p95": 3.91
+   },
+   "gpt-oss:20b": {
+    "useful": 98,
+    "refusals": 6,
+    "foreign_price": 0,
+    "p50": 1.4,
+    "p95": null
+   },
+   "qwen3:14b (incumbent)": {
+    "useful": 103,
+    "refusals": 1,
+    "foreign_price": 0,
+    "p50": 2.3,
+    "p95": null
+   }
+  },
+  "threshold": {
+   "useful_min_of_92": 87,
+   "foreign_price_max": 1,
+   "refusals_max": 4,
+   "p50_max_sec": 2.1
+  },
+  "not_measured": [
+   "ministral-3:14b (run stopped at 50/110)",
+   "qwen2.5:14b-instruct",
+   "T-lite-it-2.1",
+   "QVikhr-3-8B",
+   "RuadaptQwen3-8B-Hybrid"
+  ]
+ },
+ "source": "c58_*.json, c59_gpt-oss_20b.json, answers_c62_4061_qwen3_14b.jsonl"
+}

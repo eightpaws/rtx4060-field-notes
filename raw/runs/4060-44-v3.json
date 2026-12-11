@@ -1,0 +1,491 @@
+{
+ "card": "4060-44-v3",
+ "metric": "defect class per page question and recall@5 on the cleaned set",
+ "environment": "RTX 4060 Ti 16 GB, driver 617.14, Windows 11, ollama 0.40.21, bge-m3 embeddings, corpus docs.jsonl (1151 fragments), eval set evalset_messy.jsonl page questions (40)",
+ "commands": [
+  "python audit_page_gold.py --set evalset_messy.jsonl",
+  "python c44_fix_evalset.py"
+ ],
+ "runs": {
+  "page_questions": 40,
+  "flag_counts": {
+   "GOLD_WEAK": 14,
+   "BETTER_PAGE": 12,
+   "UNDERSPEC": 26,
+   "GOLD_EMPTY": 1
+  },
+  "defective_confirmed_by_hand": 9,
+  "defective_pct": 22.5,
+  "fixed_in_v2": 6,
+  "underspecified_in_v2": 5,
+  "underspecified_pct": 12.5,
+  "page_recall_at_5": {
+   "before_v3": {
+    "hits": 33,
+    "of": 39,
+    "pct": 84.6
+   },
+   "after_v3": {
+    "hits": 31,
+    "of": 34,
+    "pct": 91.2
+   }
+  },
+  "remaining_misses": 3,
+  "entries": [
+   {
+    "q": "В каком регионе находится указанный индекс?",
+    "gold": "page:dostavka-i-oplata:1",
+    "cover": 0.2,
+    "best_page": "page:kak-posmotret-svoi-zakazy",
+    "best_cov": 0.4,
+    "flags": [
+     "GOLD_WEAK",
+     "BETTER_PAGE",
+     "UNDERSPEC"
+    ],
+    "reference": "Смоленская область, Десногорск.\n\nФрагмент: Доставка заказа\nомиться в разделах Комнатные растения и Садовые растения . Сроки отправки Мы отправляем заказы в тёплое время года - с апреля по ноябрь. Конк"
+   },
+   {
+    "q": "На какой e-mail нужно отправить претензию по качеству?",
+    "gold": "page:pretenzii-po-kachestvu:2",
+    "cover": 0.6,
+    "best_page": "page:pretenzii-po-kachestvu",
+    "best_cov": 0.6,
+    "flags": [],
+    "reference": "irina@beautyflora.ru\n\nФрагмент: Претензии по качеству\n обнаружили внешние повреждения растений, обязательно обозначьте свою претензию в течение 3 календарных дней после получения посылки. Письмо с пре"
+   },
+   {
+    "q": "Как посмотреть свои заказы?",
+    "gold": "page:kak-posmotret-svoi-zakazy:7",
+    "cover": 1.0,
+    "best_page": "page:karta-sajta",
+    "best_cov": 1.0,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "В разделе «Вопросы и ответы»\n\nФрагмент: Как посмотреть свои заказы в интернет-магазине BeautyFlora\nтву Отзывы покупателей Вопросы и ответы Часто задаваемые вопросы Упаковка растений Гостевая книга Как"
+   },
+   {
+    "q": "В какие месяцы осуществляется доставка?",
+    "gold": "page:oferta:0",
+    "cover": 0.25,
+    "best_page": "page:politika-konfidencialnosti",
+    "best_cov": 0.5,
+    "flags": [
+     "GOLD_WEAK",
+     "BETTER_PAGE",
+     "UNDERSPEC"
+    ],
+    "reference": "Доставка производится с апреля по ноябрь.\n\nФрагмент: Публичная оферта\nНастоящий документ является предложением ИП Коровин Антон (далее — Продавец) заключить договор купли-продажи растений на изложенны"
+   },
+   {
+    "q": "Сколько времени есть у покупателя, чтобы направить претензию продавцу при повреждении растений?",
+    "gold": "page:oferta:1",
+    "cover": 0.38,
+    "best_page": "page:vozvrat-i-obmen",
+    "best_cov": 0.38,
+    "flags": [
+     "GOLD_WEAK",
+     "UNDERSPEC"
+    ],
+    "reference": "Претензия направляется продавцу в течение 24 часов с фотографиями.\n\nФрагмент: Публичная оферта\nссчитывается по весу заказа и указывается при оформлении. 5. Приёмка и возврат Покупатель осматривает пос"
+   },
+   {
+    "q": "Какой грунт подходит для фуксий?",
+    "gold": null,
+    "cover": 0.0,
+    "best_page": "page:otzyvy-pokupatelej-beautyflora-2019-god",
+    "best_cov": 1.0,
+    "flags": [
+     "GOLD_EMPTY",
+     "GOLD_WEAK",
+     "UNDERSPEC"
+    ],
+    "reference": ""
+   },
+   {
+    "q": "Как отследить заказ?",
+    "gold": "page:chasto-zadavaemye-voprosy:0",
+    "cover": 1.0,
+    "best_page": "page:sluzhba-zaboty",
+    "best_cov": 1.0,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Номер посылки присылают письмом после отправки, а свои заказы видно в личном кабинете.\n\nФрагмент: Часто задаваемые вопросы | BeautyFlora — ответы на все вопросы\nСобрали короткие ответы на то, что спра"
+   },
+   {
+    "q": "Какой подарок получила Валентина Кашина?",
+    "gold": "page:otzyvy-pokupatelej-beautyflora-2017-god:10",
+    "cover": 1.0,
+    "best_page": "page:otzyvy-pokupatelej-beautyflora-2017-god",
+    "best_cov": 1.0,
+    "flags": [],
+    "reference": "За подарок она написала отдельное спасибо.\n\nФрагмент: Отзывы покупателей BeautyFlora 2017 год\nз 8229, Екатерина Леухина , Московская область ( комнатные растения): Доброго дня Ирина! Получила свою пос"
+   },
+   {
+    "q": "Какая минимальная сумма заказа?",
+    "gold": "page:instrukcija-polzovatelja:4",
+    "cover": 1.0,
+    "best_page": "page:sluzhba-zaboty",
+    "best_cov": 1.0,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Минимальная сумма заказа составляет 1000 рублей.\n\nФрагмент: Инструкция пользователя сайта beautyflora\nпакованы растения? Надежная упаковка — залог здоровья ваших растений! Посмотрите как мы упаковывае"
+   },
+   {
+    "q": "Как долго идёт доставка?",
+    "gold": "page:chasto-zadavaemye-voprosy-2:3",
+    "cover": 1.0,
+    "best_page": "page:instrukcija-polzovatelja",
+    "best_cov": 1.0,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Доставка Почтой России занимает примерно 3-14 дней в зависимости от региона и загруженности почты."
+   },
+   {
+    "q": "Как подписаться на новости сайта Beautyflora.ru?",
+    "gold": "page:kak-podpisatsya-na-novosti-sajta-beautyflora-ru:0",
+    "cover": 1.0,
+    "best_page": "page:karta-sajta",
+    "best_cov": 1.0,
+    "flags": [],
+    "reference": "Зарегистрируйтесь на сайте или зайдите под своим паролем, затем зайдите в Личный кабинет и нажмите на фразу «Подписка на рассылку».\n\nФрагмент: Как подписаться на новости сайта Beautyflora.ru?\nЗарегист"
+   },
+   {
+    "q": "Какой процент скидки получит покупатель на следующий заказ?",
+    "gold": "page:akciya-fotootchet-v-socsetyax:1",
+    "cover": 0.33,
+    "best_page": "page:fotootchet-o-zakaze-1526",
+    "best_cov": 0.5,
+    "flags": [
+     "GOLD_WEAK",
+     "BETTER_PAGE",
+     "UNDERSPEC"
+    ],
+    "reference": "За фотоотзыв в соцсетях магазин дарит скидку 5 % на следующий заказ."
+   },
+   {
+    "q": "Сколько лет команда коллекционеров занимается выращиванием растений?",
+    "gold": "page:inphormacija-o-magazine:0",
+    "cover": 0.57,
+    "best_page": "page:inphormacija-o-magazine",
+    "best_cov": 0.71,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Каждый член команды посвятил выращиванию растений более 15 лет.\n\nФрагмент: Информация о магазине коллекционеров растений Цветы почтой BeautyFlora\nИнформация о сайте растений Цветы почтой BeautyFlora С"
+   },
+   {
+    "q": "Как войти в личный кабинет?",
+    "gold": "page:kak-posmotret-svoi-zakazy:1",
+    "cover": 1.0,
+    "best_page": "page:kak-posmotret-svoi-zakazy",
+    "best_cov": 1.0,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Перейдите на главную страницу beautyflora.ru, найдите кнопку \"Вход\" или \"Личный кабинет\" и введите логин и пароль.\n\nФрагмент: Как посмотреть свои заказы в интернет-магазине BeautyFlora\nурсе, на каком "
+   },
+   {
+    "q": "Где можно посмотреть свежие отзывы?",
+    "gold": "page:otzyvy-pokupatelej:0",
+    "cover": 0.67,
+    "best_page": "page:sluzhba-zaboty",
+    "best_cov": 0.67,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Свежие отзывы находятся в гостевой книге.\n\nФрагмент: Отзывы покупателей\nОтзывы покупателей по годам: Отзывы покупателей, 2021год Отзывы покупателей BeautyFlora 2023 год Отзывы покупателей BeautyFlora "
+   },
+   {
+    "q": "Какой процент скидки предоставили Татьяне Ивановне на второй заказ?",
+    "gold": "page:fotootchet-o-zakaze-1023:0",
+    "cover": 0.43,
+    "best_page": "page:fotootchet-o-zakaze-1023",
+    "best_cov": 0.43,
+    "flags": [
+     "GOLD_WEAK"
+    ],
+    "reference": "Татьяне Ивановне предоставили скидку 10 %.\n\nФрагмент: Фотоотчет о заказе 1023\n[scrollGallery id=20 autoScroll=false thumbsdown=true clickable=true useDesc=true] Отзыв о заказе 1023 ( пересылка почтой,"
+   },
+   {
+    "q": "Какой срок доставки был у заказа 3725?",
+    "gold": "page:otzyvy-pokupatelej-beautyflora-2015-god-2:6",
+    "cover": 0.25,
+    "best_page": "page:gostevaya-kniga",
+    "best_cov": 0.75,
+    "flags": [
+     "GOLD_WEAK",
+     "BETTER_PAGE"
+    ],
+    "reference": "Заказ 3725 находился в пути 7 дней.\n\nФрагмент: Отзывы покупателей BeautyFlora 2015 год\n что-то из моих растений, но останавливает то, что не продумала надежную упаковку. А Ваша - шедевр, это я Вам со "
+   },
+   {
+    "q": "Сколько писем в неделю присылает Beautyflora?",
+    "gold": "page:podpishi-na-novosti-sajta-beautyfloraru:0",
+    "cover": 0.4,
+    "best_page": "page:voprosy-i-otvety",
+    "best_cov": 0.6,
+    "flags": [
+     "GOLD_WEAK",
+     "BETTER_PAGE"
+    ],
+    "reference": "1-2 письма в неделю.\n\nФрагмент: Новости сайта Beautyflora.ru. Подпишись!\nПривет! Хотите получать новости? Подпишитесь на нашу рассылку. - Мы присылаем 1-2 письма в неделю. - Не передаем Ваши данные тр"
+   },
+   {
+    "q": "Как подписаться на новости сайта Beautyflora.ru?",
+    "gold": "page:podpishi-na-novosti-sajta-beautyfloraru:1",
+    "cover": 0.75,
+    "best_page": "page:karta-sajta",
+    "best_cov": 1.0,
+    "flags": [
+     "BETTER_PAGE"
+    ],
+    "reference": "Для подписки нужно нажать кнопку «Подписаться» в блоке «Новости сайта».\n\nФрагмент: Новости сайта Beautyflora.ru. Подпишись!\nаза Ознакомьтесь Претензии по качеству Отзывы покупателей Вопросы и ответы Ч"
+   },
+   {
+    "q": "Как подписаться на новости магазина?",
+    "gold": "page:kak-podpisatsya-na-novosti-sajta-beautyflora-ru:0",
+    "cover": 0.67,
+    "best_page": "page:karta-sajta",
+    "best_cov": 0.67,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Зайти в личный кабинет, найти «Подписка на рассылку» и включить подписку."
+   },
+   {
+    "q": "Какой год указан на странице отзывов?",
+    "gold": "page:otzyvy-pokupatelej-beautyflora-2018-god:6",
+    "cover": 0.25,
+    "best_page": "page:otzyvy-pokupatelej-beautyflora-2015-god",
+    "best_cov": 0.75,
+    "flags": [
+     "GOLD_WEAK",
+     "BETTER_PAGE",
+     "UNDERSPEC"
+    ],
+    "reference": "2018 год\n\nФрагмент: Отзывы покупателей BeautyFlora 2018 год\nо скорых встреч..!"
+   },
+   {
+    "q": "Какой сайт магазина BeautyFlora?",
+    "gold": "page:akcii-i-konkursy:0",
+    "cover": 0.67,
+    "best_page": "page:politika-konfidencialnosti",
+    "best_cov": 1.0,
+    "flags": [
+     "BETTER_PAGE"
+    ],
+    "reference": "beautyflora.ru"
+   },
+   {
+    "q": "В каком году написан отзыв?",
+    "gold": "page:otzyvy-2021g:2",
+    "cover": 0.0,
+    "best_page": "page:upakovka-rastenij",
+    "best_cov": 0.5,
+    "flags": [
+     "GOLD_WEAK",
+     "BETTER_PAGE",
+     "UNDERSPEC"
+    ],
+    "reference": "Отзыв написан в 2021 году.\n\nФрагмент: Отзывы покупателей, 2021год\nм спасибо за подарок.И СПАСИБО ВАШЕМУ КОЛЛЕКТИВУ ЖЕЛАЮ ВАМ И ВАШЕЙ КОМАНДЕ ПРОЦВЕТАНИЯ. ."
+   },
+   {
+    "q": "Какой процент растений доставляется в идеальном состоянии?",
+    "gold": "page:inphormacija-o-magazine:3",
+    "cover": 0.6,
+    "best_page": "page:voprosy-i-otvety",
+    "best_cov": 0.6,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Более 98% растений доходят в идеальном состоянии.\n\nФрагмент: Информация о магазине коллекционеров растений Цветы почтой BeautyFlora\nателей - тысячи благодарных отзывов подтверждают качество наших раст"
+   },
+   {
+    "q": "Как сделать заказ?",
+    "gold": "page:kak-sdelat-zakaz:2",
+    "cover": 1.0,
+    "best_page": "page:sluzhba-zaboty",
+    "best_cov": 1.0,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Написать коллекционеру через форму на странице растения или в личные сообщения, затем согласовать оплату и доставку."
+   },
+   {
+    "q": "Нужно ли оплачивать полную стоимость заказа?",
+    "gold": "page:voprosy-i-otvety:3",
+    "cover": 0.8,
+    "best_page": "page:voprosy-i-otvety",
+    "best_cov": 1.0,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Да, полную стоимость заказа (включая стоимость растений и почтовых услуг) оплачивать обязательно.\n\nФрагмент: Вопросы и ответы, Цветы почтой | BeautyFlora\nм для менеджеров, что можно начинать подготовк"
+   },
+   {
+    "q": "Какой адрес указан в Политике конфиденциальности?",
+    "gold": "page:politika-konfidencialnosti:0",
+    "cover": 0.5,
+    "best_page": "page:pravila-kommentariev",
+    "best_cov": 0.75,
+    "flags": [
+     "BETTER_PAGE"
+    ],
+    "reference": "Смоленская обл., г. Десногорск, 216400.\n\nФрагмент: Политика конфиденциальности\nНастоящая Политика описывает, какие персональные данные собирает интернет-магазин BeautyFlora, зачем они нужны, кому пере"
+   },
+   {
+    "q": "Как узнать, есть ли растение в наличии?",
+    "gold": "page:instrukcija-polzovatelja:1",
+    "cover": 0.0,
+    "best_page": "page:voprosy-i-otvety",
+    "best_cov": 0.67,
+    "flags": [
+     "GOLD_WEAK",
+     "BETTER_PAGE",
+     "UNDERSPEC"
+    ],
+    "reference": "Нажмите на фото или название растения, чтобы проверить наличие.\n\nФрагмент: Инструкция пользователя сайта beautyflora\nу с выбранными Вами растениями. При окончательном оформлении Вами заказа, программа"
+   },
+   {
+    "q": "Что делать, если не пришло письмо с паролем?",
+    "gold": "page:sluzhba-zaboty:3",
+    "cover": 0.0,
+    "best_page": "page:sluzhba-zaboty",
+    "best_cov": 1.0,
+    "flags": [
+     "GOLD_WEAK",
+     "UNDERSPEC"
+    ],
+    "reference": "Восстановите пароль на странице восстановления или напишите нам, чтобы мы завели доступ вручную.\n\nФрагмент: Служба заботы\n. Если письма нет — восстановите пароль на странице восстановления или напишит"
+   },
+   {
+    "q": "Как можно связаться с поддержкой по платежам?",
+    "gold": "page:oplata:3",
+    "cover": 0.33,
+    "best_page": "page:sluzhba-zaboty",
+    "best_cov": 0.33,
+    "flags": [
+     "GOLD_WEAK",
+     "UNDERSPEC"
+    ],
+    "reference": "Позвоните по телефону +7 (910) 724 38 04 или напишите в онлайн-чат сообщества MAX BeautyFlora.\n\nФрагмент: Оплата заказов\n рассмотрим каждый случай индивидуально. Важная информация об оплате ; После по"
+   },
+   {
+    "q": "Какие цветы подарила Наталья Александровна Жаркова?",
+    "gold": "page:otzyvy-pokupatelej-beautyflora-2019-god:2",
+    "cover": 0.5,
+    "best_page": "page:otzyvy-pokupatelej-beautyflora-2019-god",
+    "best_cov": 0.67,
+    "flags": [],
+    "reference": "Наталья получила две фиалочки: РС-Аквамарин и ЛЕ-Айседора.\n\nФрагмент: Отзывы покупателей BeautyFlora 2019 год\n. Марина Андрианова, Ленинградская область. Заказ 12682 (фуксии, садовые растения). Здравс"
+   },
+   {
+    "q": "Какой процесс пересылки растений?",
+    "gold": "page:chasto-zadavaemye-voprosy-2:6",
+    "cover": 1.0,
+    "best_page": "page:kak-napisat-otzyv",
+    "best_cov": 1.0,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Упаковка растений для пересылки.\n\nФрагмент: Вопросы-ответы, Цветы почтой BeautyFlora\nвый процесс Упаковка растений для пересылки Отзывы покупателей Весь каталог растений Итог: мы постарались охватить "
+   },
+   {
+    "q": "Как сделать заказ?",
+    "gold": "page:kak-sdelat-zakaz:2",
+    "cover": 1.0,
+    "best_page": "page:sluzhba-zaboty",
+    "best_cov": 1.0,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Написать коллекционеру через форму на странице растения или в личные сообщения, затем согласовать оплату и доставку."
+   },
+   {
+    "q": "Как долго шла посылка?",
+    "gold": "page:otzyvy-pokupatelej-beautyflora-2015-god:2",
+    "cover": 0.67,
+    "best_page": "page:otzyvy-pokupatelej-beautyflora-2015-god",
+    "best_cov": 1.0,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Ссылка шла 10 дней, но растение пришло без повреждений.\n\nФрагмент: Отзывы покупателей\nсылка шла 10 дней, но растение пришло как из магазина — никаких повреждений. Упаковка супер! Обязательно закажу ещ"
+   },
+   {
+    "q": "Как сделать заказ на BeautyFlora?",
+    "gold": "page:kak-sdelat-zakaz:6",
+    "cover": 1.0,
+    "best_page": "page:sluzhba-zaboty",
+    "best_cov": 1.0,
+    "flags": [],
+    "reference": "Сделать заказ можно по договорённости или проще — оформить отдельные заказы.\n\nФрагмент: Как сделать заказ\nо по договорённости. Но проще и надёжнее сделать отдельные заказы — каждый коллекционер лучше "
+   },
+   {
+    "q": "Какой отзыв оставила Светлана Климова?",
+    "gold": "page:otzyvy-pokupatelej-beautyflora-2017-god:1",
+    "cover": 0.5,
+    "best_page": "page:otzyvy-pokupatelej-beautyflora-2015-god",
+    "best_cov": 0.5,
+    "flags": [],
+    "reference": "Светлана Климова написала, что заказ получила, всё высадила и благодарит за качественные растения.\n\nФрагмент: Отзывы покупателей BeautyFlora 2017 год\nо большое за подарочки !!!!! 8.10.2017. Заказ 8885"
+   },
+   {
+    "q": "Какой город указан в отзыве Лидии?",
+    "gold": "page:otzyvy-pokupatelej-beautyflora-2019-god:1",
+    "cover": 0.0,
+    "best_page": "page:gostevaya-kniga",
+    "best_cov": 0.25,
+    "flags": [
+     "GOLD_WEAK",
+     "BETTER_PAGE"
+    ],
+    "reference": "Лидия написала отзыв из Обнинска.\n\nФрагмент: Отзывы покупателей BeautyFlora 2019 год\n Все прекрасно упаковано! Отлично с плюсом! Спасибо за подарки и за уже цветущие фиалки! Я очень рада, что Вас нашл"
+   },
+   {
+    "q": "Сколько растений было в посылке, которую получила Надежда Сергеевна Сухоносенко?",
+    "gold": "page:otzyvy-pokupatelej-beautyflora-2015-god-2:1",
+    "cover": 0.5,
+    "best_page": "page:otzyvy-pokupatelej-beautyflora-2015-god-2",
+    "best_cov": 0.75,
+    "flags": [],
+    "reference": "В посылке было 6 фуксий.\n\nФрагмент: Отзывы покупателей BeautyFlora 2015 год\nегодня получила бандероль. Все растения \"добрались\" в полном порядке, все целые, немятые, даже те, которые были с цветами, и"
+   },
+   {
+    "q": "Что нужно сделать, чтобы правильно распаковать растение?",
+    "gold": "page:kak-my-rabotaem:4",
+    "cover": 0.6,
+    "best_page": "page:kak-my-rabotaem",
+    "best_cov": 0.8,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Следуйте инструкции, которая вложена в посылку.\n\nФрагмент: Как мы работаем\nционером (мы всегда идём навстречу). Распаковать правильно — следуйте инструкции, которая будет вложена в посылку. Посадить и"
+   },
+   {
+    "q": "Как долго растение может находиться в упаковке?",
+    "gold": "page:upakovka-rastenij:5",
+    "cover": 1.0,
+    "best_page": "page:upakovka-rastenij",
+    "best_cov": 1.0,
+    "flags": [
+     "UNDERSPEC"
+    ],
+    "reference": "Растения могут находиться в упаковке до 14 дней.\n\nФрагмент: Упаковка растений | интернет-магазин растений BeautyFlora\nны и не наносят вреда растениям. Советы по распаковке Чтобы растение быстро адапти"
+   }
+  ],
+  "hand_confirmed": {
+   "defective": 9,
+   "underspecified": 5,
+   "flags_are_heuristic": true,
+   "note": "flag counts are per-flag heuristic labels; the hand review confirmed 9 defects and 5 of them unanswerable as written"
+  }
+ },
+ "source": "audit_page_gold_v2.json, evalset_v3.jsonl"
+}

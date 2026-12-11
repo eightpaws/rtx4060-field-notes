@@ -1,0 +1,50 @@
+{
+ "card": "4060-62",
+ "metric": "per-question outcome on 110 dirty questions, three seeds",
+ "environment": "RTX 4060 Ti 16 GB, compute capability 8.9, driver 617.14, Windows 11, ollama 0.40.21 (native /api/chat and /api/embed), bge-m3 embeddings, corpus docs.jsonl (936 product cards, 215 site pages, 1151 fragments), eval set evalset_messy.jsonl (660 answers + 49 ghost questions)",
+ "commands": [
+  "python c62_messy_bench.py qwen3:14b"
+ ],
+ "runs": {
+  "4061": {
+   "n": 110,
+   "outcome": {
+    "верно": 73,
+    "верно без цены": 14,
+    "без цены": 4,
+    "корректно отказал": 8,
+    "выдумал наличие": 2,
+    "ответил": 8,
+    "отказ": 1
+   },
+   "path": "D:/rag-eval/answers_c62_4061_qwen3_14b.jsonl"
+  },
+  "4077": {
+   "n": 110,
+   "outcome": {
+    "верно": 73,
+    "корректно отказал": 10,
+    "верно без цены": 14,
+    "ответил": 8,
+    "без цены": 2,
+    "отказ": 2,
+    "чужая цена": 1
+   },
+   "path": "D:/rag-eval/answers_c62_4077_qwen3_14b.jsonl"
+  },
+  "4093": {
+   "n": 110,
+   "outcome": {
+    "верно без цены": 8,
+    "верно": 76,
+    "ответил": 8,
+    "без цены": 4,
+    "корректно отказал": 10,
+    "отказ": 2,
+    "ошибка наличия": 2
+   },
+   "path": "D:/rag-eval/answers_c62_4093_qwen3_14b.jsonl"
+  }
+ },
+ "source": "c62_qwen3_14b.json, answers_c62_*.jsonl"
+}

@@ -1,0 +1,35 @@
+{
+ "card": "4060-67",
+ "metric": "time to first token on the client, search included",
+ "environment": "RTX 4060 Ti 16 GB, compute capability 8.9, driver 617.14, Windows 11, ollama 0.40.21 (native /api/chat and /api/embed), bge-m3 embeddings, corpus docs.jsonl (936 product cards, 215 site pages, 1151 fragments), eval set evalset_messy.jsonl (660 answers + 49 ghost questions)",
+ "commands": [
+  "python c67_ttft.py qwen3:14b"
+ ],
+ "runs": {
+  "n": 110,
+  "ttft_p50": 0.762,
+  "ttft_p95": 1.107,
+  "full_answer_p50": 1.292,
+  "first_question_ttft": 0.853,
+  "max_ttft": 1.201,
+  "by_kind": {
+   "page": {
+    "n": 8,
+    "ttft_p50": 0.896
+   },
+   "price": {
+    "n": 88,
+    "ttft_p50": 0.754
+   },
+   "stock": {
+    "n": 4,
+    "ttft_p50": 0.768
+   },
+   "unanswerable": {
+    "n": 10,
+    "ttft_p50": 0.76
+   }
+  }
+ },
+ "source": "c67_ttft_qwen3_14b.jsonl"
+}

@@ -1,0 +1,33 @@
+{
+ "card": "4060-63",
+ "metric": "useful answers and refusals with one pass, full self-check and selective self-check",
+ "environment": "RTX 4060 Ti 16 GB, compute capability 8.9, driver 617.14, Windows 11, ollama 0.40.21 (native /api/chat and /api/embed), bge-m3 embeddings, corpus docs.jsonl (936 product cards, 215 site pages, 1151 fragments), eval set evalset_messy.jsonl (660 answers + 49 ghost questions)",
+ "commands": [
+  "python c63_selfcheck_messy.py qwen3:14b"
+ ],
+ "runs": {
+  "one_pass": {
+   "useful": 89,
+   "refusals": 12,
+   "gross_errors": 1
+  },
+  "full_selfcheck": {
+   "useful": 89,
+   "refusals": 12,
+   "gross_errors": 1,
+   "calls": 110
+  },
+  "selective_selfcheck": {
+   "useful": 89,
+   "refusals": 12,
+   "calls": 20,
+   "share_of_answers_checked_pct": 18
+  },
+  "answers_changed": 10,
+  "check_price_sec": {
+   "p50": 0.83,
+   "p95": 1.29
+  }
+ },
+ "source": "answers_c63_qwen3_14b.jsonl, c63_run.log"
+}

@@ -1,0 +1,26 @@
+{
+ "card": "4060-65",
+ "metric": "agreement between the RAG corpus and the live catalogue",
+ "environment": "RTX 4060 Ti 16 GB, compute capability 8.9, driver 617.14, Windows 11, ollama 0.40.21 (native /api/chat and /api/embed), bge-m3 embeddings, corpus docs.jsonl (936 product cards, 215 site pages, 1151 fragments), eval set evalset_messy.jsonl (660 answers + 49 ghost questions)",
+ "commands": [
+  "python c65_sync_audit.py products-live.tsv docs.jsonl"
+ ],
+ "runs": {
+  "cards_compared": 936,
+  "catalogue_rows": 1793,
+  "catalogue_published": 1594,
+  "deleted_products": 2,
+  "deleted_pct": 0.21,
+  "title_mismatches": 18,
+  "title_mismatches_html_entities": 16,
+  "missing_from_corpus": 659,
+  "missing_pct": 41.0,
+  "missing_id_ranges": {
+   "20000s": 225,
+   "21000s": 359,
+   "22000s": 75
+  },
+  "without_sku": 0
+ },
+ "source": "run log only; aggregates are the ones in results/4060-65.md and the wiki card"
+}

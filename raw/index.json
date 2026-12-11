@@ -204,6 +204,12 @@
   "verdict": "Four and a half points of every comparison made before the audit were measuring gold errors, which is why the cleaned set became mandatory for later numbers."
  },
  {
+  "id": "4060-53",
+  "title": "Three clients at p95 3.82 s, and throughput saturates at 1.1 questions per second",
+  "result_type": "mixed",
+  "verdict": "The full path holds three concurrent clients without errors, but the third client only queues: there is one generation slot, so the demo needs a warm first request and a session cap."
+ },
+ {
   "id": "4060-54",
   "title": "Whole-name matching in the deterministic layer: 30 of 30, zero wrong variants",
   "result_type": "positive",
@@ -216,9 +222,87 @@
   "verdict": "Prompt edits must be measured one at a time: three reasonable-sounding sentences halved the stock accuracy, and no single-number comparison would have caught which one did it."
  },
  {
+  "id": "4060-56",
+  "title": "Risk-based checking: 82 percent fewer checker calls and no change in a single answer",
+  "result_type": "negative",
+  "verdict": "Rule-based risk selection saves four fifths of the checker calls, but the checker changes nothing on this set, so the cheapest correct number of checker calls is zero."
+ },
+ {
   "id": "4060-58",
   "title": "The rig is not reproducible: the same configuration scored 63 and 76",
   "result_type": "negative",
   "verdict": "The rig measures differences above 7 to 13 points and nothing smaller: every conclusion in this repository that rests on a single run is a hypothesis, and only the repeated-run cards carry a number."
+ },
+ {
+  "id": "4060-59",
+  "title": "gpt-oss:20b fits in 16 GB at a 14.4 GB peak and loses five answers to the 14B",
+  "result_type": "mixed",
+  "verdict": "The 20B fits and answers faster, but it refuses six times more often and scores five questions worse on dirty input, and it cannot share the card with the embedder."
+ },
+ {
+  "id": "4060-60",
+  "title": "bge-m3 versus two alternatives: nothing to replace it with",
+  "result_type": "positive",
+  "verdict": "Dense retrieval is not the weak half: bge-m3 leads both alternatives by 21 questions at hit@1, so the earlier dense failure was a property of the old corpus, not of the embedder."
+ },
+ {
+  "id": "4060-62",
+  "title": "A 110-question dirty set: 103, 105 and 102 useful answers across three seeds",
+  "result_type": "mixed",
+  "verdict": "The dirty set measures with a spread of three questions out of 110, inside the rig noise floor, so it can carry conclusions the clean set could not."
+ },
+ {
+  "id": "4060-63",
+  "title": "Self-check on dirty questions rewrites ten answers and changes no score",
+  "result_type": "negative",
+  "verdict": "The checker confirms the first pass instead of correcting it: the second pass costs 0.83 s per answer and buys nothing, because the refusal problem on dirty input is a prompt problem."
+ },
+ {
+  "id": "4060-64",
+  "title": "Matching the question against catalogue titles: 97.9 percent hit@1 without normalisation",
+  "result_type": "positive",
+  "verdict": "Title matching by character trigrams beats every normalisation step tried and closes all typo classes at once, while the textbook recipe of folding, text trigrams and a name dictionary does not reach the bar."
+ },
+ {
+  "id": "4060-65",
+  "title": "The corpus misses 659 of 1594 published products and 16 titles carry HTML entities",
+  "result_type": "mixed",
+  "verdict": "The corpus is not a mirror of the shop: 41 percent of published products are absent and 16 names are broken at the source, which is a sync problem, not a retrieval one."
+ },
+ {
+  "id": "4060-67",
+  "title": "First word in 0.76 s at p50 and 1.11 s at p95",
+  "result_type": "positive",
+  "verdict": "Streaming with a warm model puts the first word well inside the promise, and the self-check is what breaks it: its 0.83 s adds to the first word and pushes p50 past the limit."
+ },
+ {
+  "id": "4060-70",
+  "title": "Product-pair questions: 23 of 30 correct, one short of the bar",
+  "result_type": "negative",
+  "verdict": "Pair questions fail on retrieval shape, not on the model: one query with two product names returns them as competitors, and a larger k does not help."
+ },
+ {
+  "id": "4060-71",
+  "title": "A catalogue dictionary cannot tell an invented sort from a typo",
+  "result_type": "negative",
+  "verdict": "Every cheap ghost guard is a trade between freezing a third of the real questions and letting almost all ghosts through, because the ghost set is built exactly the way customers misspell."
+ },
+ {
+  "id": "4060-74",
+  "title": "A 20-question watchdog that stays silent until three answers go missing",
+  "result_type": "positive",
+  "verdict": "Twenty fixed questions replayable in under a minute against the acceptance baseline catch a drifting shop before a customer does, and stay quiet otherwise."
+ },
+ {
+  "id": "4060-77",
+  "title": "Rebuilding the corpus from the public store API in 3 minutes 11 seconds",
+  "result_type": "mixed",
+  "verdict": "The corpus can be rebuilt from the public API without passwords in three minutes: 1811 fragments, no domain leaks, thirty of thirty spot checks exact, and 47 hidden products left out on purpose."
+ },
+ {
+  "id": "4060-82",
+  "title": "Five models on 16 GB: none beats the incumbent 14B",
+  "result_type": "negative",
+  "verdict": "Every candidate buys speed with refusals: the best of them loses four answers and refuses five times as often, so on this corpus the model stays as it is."
  }
 ]
