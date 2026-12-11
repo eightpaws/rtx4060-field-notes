@@ -1,0 +1,43 @@
+{
+ "card": "4060-53",
+ "metric": "latency of the full path (search + answer) with 1, 2 and 3 concurrent clients",
+ "environment": "RTX 4060 Ti 16 GB, compute capability 8.9, driver 617.14, Windows 11, ollama 0.40.21 (native /api/chat and /api/embed), bge-m3 embeddings, corpus docs.jsonl (936 product cards, 215 site pages, 1151 fragments), eval set evalset_messy.jsonl (660 answers + 49 ghost questions)",
+ "commands": [
+  "python c53_parallelism.py qwen3:8b"
+ ],
+ "runs": {
+  "raw": [
+   {
+    "clients": 1,
+    "n": 12,
+    "err": 0,
+    "wall": 23.6,
+    "p50": 1.47,
+    "p95": 4.71,
+    "max": 4.71,
+    "rps": 0.51
+   },
+   {
+    "clients": 2,
+    "n": 12,
+    "err": 0,
+    "wall": 10.9,
+    "p50": 1.69,
+    "p95": 3.05,
+    "max": 3.05,
+    "rps": 1.1
+   },
+   {
+    "clients": 3,
+    "n": 12,
+    "err": 0,
+    "wall": 10.9,
+    "p50": 3.67,
+    "p95": 3.82,
+    "max": 3.82,
+    "rps": 1.11
+   }
+  ]
+ },
+ "source": "c53_parallelism.json, c53_run.log"
+}

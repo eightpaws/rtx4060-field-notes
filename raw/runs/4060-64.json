@@ -1,0 +1,255 @@
+{
+ "card": "4060-64",
+ "metric": "hit@1 on 660 labelled dirty questions",
+ "environment": "RTX 4060 Ti 16 GB, compute capability 8.9, driver 617.14, Windows 11, ollama 0.40.21 (native /api/chat and /api/embed), bge-m3 embeddings, corpus docs.jsonl (936 product cards, 215 site pages, 1151 fragments), eval set evalset_messy.jsonl (660 answers + 49 ghost questions)",
+ "commands": [
+  "python c64_norm.py",
+  "python c64_hybrid.py (oracle fallback)",
+  "python c64_deployable.py",
+  "python c64_rerank.py"
+ ],
+ "runs": {
+  "bm25_steps": {
+   "0 как есть": {
+    "total": 528,
+    "by_class": {
+     "exact": 56,
+     "para": 73,
+     "morph": 58,
+     "typo1": 47,
+     "typo2": 29,
+     "fused": 30,
+     "homoglyph": 35,
+     "translit": 36,
+     "partial": 55,
+     "noise": 53,
+     "colloq": 50,
+     "page_para": 6
+    }
+   },
+   "1 +свёртка": {
+    "total": 541,
+    "by_class": {
+     "exact": 56,
+     "para": 74,
+     "morph": 58,
+     "typo1": 47,
+     "typo2": 29,
+     "fused": 30,
+     "homoglyph": 47,
+     "translit": 36,
+     "partial": 55,
+     "noise": 53,
+     "colloq": 50,
+     "page_para": 6
+    }
+   },
+   "2 +3-граммы": {
+    "total": 636,
+    "by_class": {
+     "exact": 60,
+     "para": 80,
+     "morph": 67,
+     "typo1": 82,
+     "typo2": 47,
+     "fused": 36,
+     "homoglyph": 49,
+     "translit": 39,
+     "partial": 60,
+     "noise": 60,
+     "colloq": 50,
+     "page_para": 6
+    }
+   },
+   "3 +словарь": {
+    "total": 636,
+    "by_class": {
+     "exact": 60,
+     "para": 80,
+     "morph": 67,
+     "typo1": 82,
+     "typo2": 47,
+     "fused": 36,
+     "homoglyph": 49,
+     "translit": 39,
+     "partial": 60,
+     "noise": 60,
+     "colloq": 50,
+     "page_para": 6
+    }
+   }
+  },
+  "deployable": {
+   "bm25": {
+    "total": 541,
+    "by_class": {
+     "exact": 56,
+     "para": 74,
+     "morph": 58,
+     "typo1": 47,
+     "typo2": 29,
+     "fused": 30,
+     "homoglyph": 47,
+     "translit": 36,
+     "partial": 55,
+     "noise": 53,
+     "colloq": 50,
+     "page_para": 6
+    }
+   },
+   "rrf60": {
+    "total": 557,
+    "by_class": {
+     "exact": 55,
+     "para": 73,
+     "morph": 60,
+     "typo1": 62,
+     "typo2": 34,
+     "fused": 31,
+     "homoglyph": 45,
+     "translit": 35,
+     "partial": 54,
+     "noise": 50,
+     "colloq": 50,
+     "page_para": 8
+    }
+   },
+   "rrf0": {
+    "total": 560,
+    "by_class": {
+     "exact": 55,
+     "para": 73,
+     "morph": 60,
+     "typo1": 63,
+     "typo2": 36,
+     "fused": 31,
+     "homoglyph": 45,
+     "translit": 35,
+     "partial": 54,
+     "noise": 50,
+     "colloq": 50,
+     "page_para": 8
+    }
+   },
+   "потолок": {
+    "total": 597,
+    "by_class": {
+     "exact": 57,
+     "para": 74,
+     "morph": 62,
+     "typo1": 75,
+     "typo2": 43,
+     "fused": 33,
+     "homoglyph": 47,
+     "translit": 37,
+     "partial": 55,
+     "noise": 54,
+     "colloq": 50,
+     "page_para": 10
+    }
+   }
+  },
+  "rerank": {
+   "bm25": {
+    "total": 541,
+    "by_class": {
+     "exact": 56,
+     "para": 74,
+     "morph": 58,
+     "typo1": 47,
+     "typo2": 29,
+     "fused": 30,
+     "homoglyph": 47,
+     "translit": 36,
+     "partial": 55,
+     "noise": 53,
+     "colloq": 50,
+     "page_para": 6
+    }
+   },
+   "название@20": {
+    "total": 632,
+    "by_class": {
+     "exact": 60,
+     "para": 80,
+     "morph": 67,
+     "typo1": 73,
+     "typo2": 45,
+     "fused": 34,
+     "homoglyph": 49,
+     "translit": 39,
+     "partial": 60,
+     "noise": 60,
+     "colloq": 50,
+     "page_para": 15
+    }
+   },
+   "смесь@20": {
+    "total": 605,
+    "by_class": {
+     "exact": 60,
+     "para": 76,
+     "morph": 65,
+     "typo1": 71,
+     "typo2": 42,
+     "fused": 32,
+     "homoglyph": 48,
+     "translit": 37,
+     "partial": 57,
+     "noise": 58,
+     "colloq": 50,
+     "page_para": 9
+    }
+   },
+   "название везде": {
+    "total": 646,
+    "by_class": {
+     "exact": 60,
+     "para": 80,
+     "morph": 67,
+     "typo1": 82,
+     "typo2": 47,
+     "fused": 36,
+     "homoglyph": 49,
+     "translit": 39,
+     "partial": 60,
+     "noise": 60,
+     "colloq": 50,
+     "page_para": 16
+    }
+   }
+  },
+  "hybrid_oracle_ceiling": {
+   "hybrid": {
+    "exact": 60,
+    "para": 76,
+    "morph": 66,
+    "typo1": 79,
+    "typo2": 45,
+    "fused": 34,
+    "homoglyph": 47,
+    "translit": 37,
+    "partial": 56,
+    "noise": 59,
+    "colloq": 46,
+    "page_para": 17
+   },
+   "hybrid_trigram": {
+    "exact": 60,
+    "para": 80,
+    "morph": 67,
+    "typo1": 82,
+    "typo2": 47,
+    "fused": 36,
+    "homoglyph": 49,
+    "translit": 40,
+    "partial": 60,
+    "noise": 60,
+    "colloq": 50,
+    "page_para": 17
+   },
+   "rows": 660
+  }
+ },
+ "source": "c64_norm.json, c64_deployable.json, c64_rerank.json, c64_hybrid.json"
+}

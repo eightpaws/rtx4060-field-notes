@@ -1,0 +1,20 @@
+{
+ "card": "4060-56",
+ "metric": "share of checker calls saved and share of real errors covered",
+ "environment": "RTX 4060 Ti 16 GB, compute capability 8.9, driver 617.14, Windows 11, ollama 0.40.21 (native /api/chat and /api/embed), bge-m3 embeddings, corpus docs.jsonl (936 product cards, 215 site pages, 1151 fragments), eval set evalset_messy.jsonl (660 answers + 49 ghost questions)",
+ "commands": [
+  "python c56_risk_check.py answers_c63_qwen3_14b.jsonl"
+ ],
+ "runs": {
+  "rows": 110,
+  "checked_by_risk": 103,
+  "savings_pct": 6.4,
+  "errors": 21,
+  "caught": 20,
+  "useful_cheap": 89,
+  "useful_full": 89,
+  "bm25_checked": 24,
+  "bm25_caught": 2
+ },
+ "source": "c56_risk.json"
+}

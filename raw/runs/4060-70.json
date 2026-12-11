@@ -1,0 +1,25 @@
+{
+ "card": "4060-70",
+ "metric": "both products named, both prices exact, winner named - per pair question",
+ "environment": "RTX 4060 Ti 16 GB, compute capability 8.9, driver 617.14, Windows 11, ollama 0.40.21 (native /api/chat and /api/embed), bge-m3 embeddings, corpus docs.jsonl (936 product cards, 215 site pages, 1151 fragments), eval set evalset_messy.jsonl (660 answers + 49 ghost questions)",
+ "commands": [
+  "python c70_pairs.py qwen3:14b --k 5",
+  "python c70_pairs.py qwen3:14b --k 8",
+  "python c70_score.py"
+ ],
+ "runs": {
+  "k5": {
+   "pairs": 30,
+   "both_named": 28,
+   "both_prices": 25,
+   "winner": 23,
+   "all_three": 22
+  },
+  "k8": {
+   "pairs": 30,
+   "all_three": 22
+  },
+  "threshold": 24
+ },
+ "source": "c70_pairs_qwen3_14b_scored.jsonl, c70_pairs_k5.jsonl, c70_k8.log"
+}

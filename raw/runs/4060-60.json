@@ -1,0 +1,35 @@
+{
+ "card": "4060-60",
+ "metric": "dense-only hit@1 and hit@5 on 660 labelled dirty questions",
+ "environment": "RTX 4060 Ti 16 GB, compute capability 8.9, driver 617.14, Windows 11, ollama 0.40.21 (native /api/chat and /api/embed), bge-m3 embeddings, corpus docs.jsonl (936 product cards, 215 site pages, 1151 fragments), eval set evalset_messy.jsonl (660 answers + 49 ghost questions)",
+ "commands": [
+  "python c60_embed.py"
+ ],
+ "runs": {
+  "bge-m3": {
+   "hit1": 620,
+   "recall5": 653,
+   "dim": 1024,
+   "sec": 45.7
+  },
+  "snowflake-arctic-embed2": {
+   "hit1": 599,
+   "recall5": 650,
+   "dim": 1024,
+   "sec": 30.3
+  },
+  "paraphrase-multilingual": {
+   "hit1": 251,
+   "recall5": 383,
+   "dim": 768,
+   "sec": 16.1
+  }
+ },
+ "bm25_reference": {
+  "hit1": 541,
+  "hit5": 621,
+  "rows": 660,
+  "command": "python c64_norm.py (BM25 with Latin fold)"
+ },
+ "source": "c60_embed.json"
+}
